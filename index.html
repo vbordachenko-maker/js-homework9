@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота 9: Події та Tree View</title>
+    <style>
+        body { background: #0f172a; color: #f8fafc; font-family: sans-serif; padding: 40px; }
+        .task-card { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 25px; border: 1px solid #334155; }
+        h2 { color: #38bdf8; font-size: 1rem; margin-top: 0; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Стилі для кнопок */
+        button { background: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #2563eb; }
+        #text-to-hide { background: #ef4444; padding: 10px; margin-top: 10px; border-radius: 6px; }
+
+        /* Стилі для дерева */
+        .tree { list-style: none; padding-left: 20px; }
+        .tree span { cursor: pointer; font-weight: bold; color: #fbbf24; }
+        .tree span:hover { text-decoration: underline; }
+        .tree ul { display: none; margin: 5px 0; }
+        .tree li { margin: 5px 0; }
+        .show { display: block !important; }
+    </style>
+</head>
+<body>
+
+    <div class="task-card">
+        <h2>1. Приховати текст за кнопкою</h2>
+        <button id="hide-text-btn">Натисніть, щоб приховати текст нижче</button>
+        <div id="text-to-hide">Я зникну після кліку на синю кнопку!</div>
+    </div>
+
+    <div class="task-card">
+        <h2>2. Самознищення кнопки</h2>
+        <button id="self-hide-btn">Натисни мене, і я зникну</button>
+    </div>
+
+    <div class="task-card">
+        <h2>3. Дерево (Tree View)</h2>
+        <ul class="tree" id="tree-root">
+            <li>
+                <span>📁 Тварини</span>
+                <ul>
+                    <li>
+                        <span>📁 Ссавці</span>
+                        <ul>
+                            <li>Корови</li>
+                            <li>Осли</li>
+                            <li>Собаки</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <span>📁 Птахи</span>
+                        <ul>
+                            <li>Папуги</li>
+                            <li>Орли</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <span>📁 Рослини</span>
+                <ul>
+                    <li>Квіти</li>
+                    <li>Дерева</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // --- Завдання 1: Зникаючий елемент ---
+        document.getElementById('hide-text-btn').onclick = function() {
+            document.getElementById('text-to-hide').style.display = 'none';
+        };
+
+        // --- Завдання 2: Самознищення кнопки ---
+        document.getElementById('self-hide-btn').onclick = function() {
+            this.style.display = 'none';
+        };
+
+        // --- Завдання 3: Дерево ---
+        const tree = document.getElementById('tree-root');
+
+        tree.onclick = function(event) {
+            // Перевіряємо, чи клікнули саме на текст (span)
+            if (event.target.tagName !== 'SPAN') return;
+
+            // Шукаємо вкладений список у тому ж елементі
+            let childrenContainer = event.target.parentNode.querySelector('ul');
+            
+            if (!childrenContainer) return; // Якщо дітей немає — виходимо
+
+            // Перемикаємо клас видимості
+            childrenContainer.classList.toggle('show');
+        };
+    </script>
+</body>
+</html>
